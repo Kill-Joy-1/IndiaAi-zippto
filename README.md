@@ -1,0 +1,20 @@
+# Zippto Night Owl: does midnight delivery burn cash or build a habit?
+
+India AI Open, Round 2, Data Analyst (Build).
+
+## Run it
+1. Download the dataset: https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip
+2. Unzip it into `data/raw/`
+3. `pip install -r requirements.txt`
+4. `python src/build.py`
+
+`build.py` runs the files in `sql/` in order, prints the data-quality tables, and stops if any check fails.
+
+| File | What it does |
+|---|---|
+| `sql/01_load_raw.sql` | Loads the CSVs untouched, orders as text |
+| `sql/02_clean.sql` | One table per fix |
+| `sql/03_audit.sql` | Rows affected by each issue, and before/after counts |
+| `sql/04_checks.sql` | 12 checks that must all be 0 |
+
+See [docs/data_quality.md](docs/data_quality.md) for findings and [docs/ai_log.md](docs/ai_log.md) for where AI was used.
