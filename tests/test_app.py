@@ -20,7 +20,7 @@ def open_page(name):
 
 kpi = lambda at: {m.label: m.value for m in at.metric}
 
-for page in ("page_experiment.py", "page_answers.py"):
+for page in ("page_experiment.py", "page_answers.py", "page_forecast.py"):
     open_page(page)
     print("ok", page)
 
@@ -42,6 +42,14 @@ print("ok city, group and empty filters")
 at = open_page("page_dashboard.py"); at.slider[0].set_value((1, 16)).run()
 assert kpi(at)["Delivered orders"] == "316,981"
 print("ok all weeks matches Q1")
+
+at = open_page("page_ask.py")
+for b in range(6):
+    at.button[b].click().run()
+    assert not at.exception, at.exception
+at.chat_input[0].set_value("night orders on diwali").run()
+assert "diwali" in at.warning[0].value
+print("ok data chat")
 
 at = open_page(None)
 assert at.subheader[0].value == "This plan makes money."

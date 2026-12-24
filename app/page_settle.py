@@ -18,6 +18,7 @@ PLANS = {
 st.title("Should Zippto keep delivering at night?")
 st.markdown("Nights lose money because stores sit too empty and free delivery makes it worse. "
             "Pick a plan to see what each night would earn or lose.")
+st.markdown("**We recommend:** charge everyone ₹25, keep Bengaluru, run Mumbai as a 4-week trial, and stop nights in Gurugram and Hyderabad.")
 
 
 def apply_plan():
