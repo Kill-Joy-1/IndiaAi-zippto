@@ -10,6 +10,6 @@ r AS (
     SELECT max(night_orders / users) FILTER (WHERE experiment_group = 'free_delivery') AS free_delivery,
            max(night_orders / users) FILTER (WHERE experiment_group = 'control')       AS control
     FROM g)
-SELECT round(free_delivery, 4) AS free_delivery, round(control, 4) AS control,
-       round(100 * (free_delivery / control - 1), 2) AS lift_pct
+SELECT round(free_delivery, 4) AS "free delivery", round(control, 4) AS control,
+       round(100 * (free_delivery / control - 1), 2) AS "lift %"
 FROM r;
