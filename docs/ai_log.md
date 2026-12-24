@@ -11,6 +11,10 @@ Claude (Claude Code) wrote the code and first drafts in this repo. This log reco
 | 5. Forecast and data chat | Wrote both | The forecast is scored on weeks it was not shown. `tests/test_ask.py` asks 18 questions in plain English and compares the replies with known answers |
 | 6. Report and memo | Drafted from the results | Figures traced back to the generated files in `docs/` |
 
+## What the author checked personally
+- **The time difference** between the UTC and IST rows. It decides which orders count as night.
+- **Stores with no orders.** The brief charges the ₹2,300 night cost even to an empty store, so a missed one would make nights look better than they are.
+
 ## Where AI was not used
 - **The data chat.** It uses fixed rules, not a language model. A model can return a confident wrong number. The rules either find a known measure or say they cannot answer, and the SQL is always shown.
 - **The final decision.** AI recommended a trial for Mumbai and set out the alternative of closing it. The author chose the trial.
