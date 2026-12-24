@@ -1,0 +1,22 @@
+{
+ "nights": 56,
+ "users": {
+  "Bengaluru": 14374,
+  "Gurugram": 7527,
+  "Hyderabad": 7458,
+  "Mumbai": 12641
+ },
+ "stores": {
+  "Gurugram": 4,
+  "Mumbai": 4,
+  "Bengaluru": 4,
+  "Hyderabad": 4
+ },
+ "rider_cost": 58.0,
+ "packaging": 7.0,
+ "store_cost": 2300.0,
+ "fee": 25.0,
+ "actual_profit_per_night": -11277.025528571394,
+ "refund_per_order": 12.916139454043554,
+ "busiest_store_night": 66
+}
