@@ -1,2 +1,4 @@
 duckdb==2.0.1
 pandas==3.0.5
+scipy==1.18.1
+statsmodels==0.15.0

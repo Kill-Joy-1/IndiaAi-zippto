@@ -8,7 +8,8 @@ India AI Open, Round 2, Data Analyst (Build).
 3. `pip install -r requirements.txt`
 4. `python src/build.py`
 5. `python src/answers.py` writes [docs/answers.md](docs/answers.md)
-6. `python tests/crosscheck_pandas.py` recalculates every answer independently
+6. `python src/experiment.py` writes [docs/experiment.md](docs/experiment.md)
+7. `python tests/crosscheck_pandas.py` recalculates every answer independently
 
 `build.py` runs the files in `sql/` in order, prints the data-quality tables, and stops if any check fails.
 
@@ -19,6 +20,7 @@ India AI Open, Round 2, Data Analyst (Build).
 | `sql/03_audit.sql` | Rows affected by each issue, and before/after counts |
 | `sql/04_margin.sql` | Contribution margin for every order |
 | `sql/05_checks.sql` | 14 checks that must all be 0 |
+| `sql/06_experiment.sql` | One row per assigned customer, and per customer-week |
 | `sql/questions/` | One query per business question |
 
 See [data quality](docs/data_quality.md) and [unit economics](docs/unit_economics.md) for findings, and [docs/ai_log.md](docs/ai_log.md) for where AI was used.
