@@ -9,6 +9,8 @@ India AI Open, Round 2, Data Analyst (Build).
 
 **Answer:** nights lose ₹21.52 an order because stores are too empty, and free delivery makes it worse. End the free offer, keep Bengaluru, run Mumbai as a 4-week trial, and stop nights in Gurugram and Hyderabad.
 
+[![The Settle it simulator: change the fee and night stores, and see profit per night](docs/images/settle_it.png)](https://zippto-night.streamlit.app)
+
 ## Run it
 1. Download the dataset: https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip
 2. Unzip it into `data/raw/`
