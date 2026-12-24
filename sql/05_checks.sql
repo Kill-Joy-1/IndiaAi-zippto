@@ -26,5 +26,9 @@ SELECT * FROM (VALUES
  ('Order from a customer with no experiment group',
    (SELECT count(*) FROM orders_clean WHERE experiment_group IS NULL)),
  ('Order outside the 16 weeks',
-   (SELECT count(*) FROM orders_clean WHERE week_no NOT BETWEEN 1 AND 16))
+   (SELECT count(*) FROM orders_clean WHERE week_no NOT BETWEEN 1 AND 16)),
+ ('Orders lost or gained when costs were joined',
+   abs((SELECT count(*) FROM orders_clean) - (SELECT count(*) FROM order_margin))),
+ ('Rupees of night store cost not passed on to any order',
+   (SELECT CAST(round(abs((SELECT sum(store_cost) FROM store_nights) - (SELECT sum(store_cost) FROM order_margin))) AS BIGINT)))
 ) t(check_name, bad);

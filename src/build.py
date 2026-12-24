@@ -11,6 +11,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)  # the SQL uses paths relative to the repo root
 
+Path("data").mkdir(exist_ok=True)
 con = duckdb.connect("data/zippto.duckdb")
 for file in sorted(Path("sql").glob("*.sql")):
     print("running", file)
@@ -25,5 +26,5 @@ if failed:
     sys.exit(f"CHECKS FAILED: {failed}")
 
 Path("data/clean").mkdir(parents=True, exist_ok=True)
-con.execute("COPY (SELECT * FROM orders_clean ORDER BY order_id) TO 'data/clean/orders_clean.parquet' (FORMAT parquet, COMPRESSION zstd)")
-print("All checks passed. Wrote data/clean/orders_clean.parquet")
+con.execute("COPY (SELECT * FROM order_margin ORDER BY order_id) TO 'data/clean/orders.parquet' (FORMAT parquet, COMPRESSION zstd)")
+print("All checks passed. Wrote data/clean/orders.parquet")
